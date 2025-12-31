@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Farmacia X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }    
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f9ff;
+            color: #333;
+        }
+
+        /* Header */
+        .usuarios-header {
+            background: linear-gradient(135deg, #0066cc 0%, #004d99 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: white;
+            color: #0066cc;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Content */
+        .usuarios-main {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            color: #004d99;
+            font-size: 1.8rem;
+        }
+
+        .btn-add {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #218838;
+        }
+
+        /* Filtros y búsqueda */
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .search-box {
+            grid-column: 1 / -1;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .filter-group select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+
+        /* Tabla de usuarios */
+        .usuarios-table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .usuarios-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .usuarios-table thead {
+            background: #0066cc;
+            color: white;
+        }
+
+        .usuarios-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .usuarios-table tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+
+        .usuarios-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .usuarios-table td {
+            padding: 15px;
+        }
+
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: opacity 0.3s;
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Modal para agregar/editar */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #004d99;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-save {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .usuarios-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Footer */
+        .usuarios-footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+     <header class="usuarios-header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">👥</div>
+                <h1>Farmacia X - Gestión de Clientes</h1>
+            </div>
+            
+            <div class="header-actions">
+                <a href="dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="usuarios-main">
+        <!-- Título y botón de agregar -->
+        <div class="page-title">
+            <h2>Clientes Registrados</h2>
+            <button class="btn-add" onclick="openAddModal()">
+                <span>+</span> Agregar Cliente
+            </button>
+        </div>
+        
+        <!-- Filtros -->
+         <div class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre, código o correo..." onkeyup="filterUsuarios()">
+            </div>
+        </div>        
+
+        <!-- Tabla de Clientes -->
+         <div class="usuarios-table-container">
+            <table class="usuarios-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombres</th>
+                        <th>Apellidos</th>
+                        <th>Número de teléfono</th>
+                        <th>DUI</th>
+                        <th>Correo electrónico</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="usuariosTableBody">
+                    <!--Los clientes se cargarán aquí con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="usuarios-footer">
+        <p>©️ 2025 Farmacia X. Sistema de clientes</p>
+    </footer>
+    
+    <!-- Modal para agregar/editar clientes -->
+    <div id="usuariosModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Agregar Nuevo Cliente</h3>
+                <button class="close-modal" onclick="closeModal()">X</button>
+            </div>
+            
+            <form id="usuariosForm">
+                <input type="hidden" id="usuarioId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for = "usuarioCode">Código</label>
+                        <input type="text" id="usuarioCode" placeholder="Ej: CL-001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="usuarioName">Nombres *</label>
+                        <input type="text" id="usuarioName" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="usuarioApellidos">Apellidos *</label>
+                        <input type="text" id="usuarioApellidos" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="usuarioTel">Número de teléfono *</label>
+                        <input type="tel" id="usuarioTel" required>
+                    </div>    
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="usuarioDUI">DUI *</label>
+                        <input type="text" id="usuarioDUI" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="usuarioEmail">Correo Electrónico</label>
+                        <input type="email" id="usuarioEmail">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                        <button type="submit" class="btn-save">Guardar Cliente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        //Datos de ejemplo para los clientes
+        let usuarios = JSON.parse(localStorage.getItem('farmaciaUsuarios')) || [
+            {
+                id: 1,
+                code: "CL-001",
+                name: "Juan Pablo",
+                apellidos: "Aguilar Avelar",
+                telefono: "7777-8888",
+                dui: "12345678-9",
+                email: "Juan@gmail.com"
+            },
+            {
+                id: 2,
+                code: "CL-002",
+                name: "María José",
+                apellidos: "Rodríguez López",
+                telefono: "2222-3333",
+                dui: "98765432-1",
+                email: "maria@hotmail.com"
+            },
+            {
+                id: 3,
+                code: "CL-003",
+                name: "Carlos Antonio",
+                apellidos: "Martínez Díaz",
+                telefono: "5555-6666",
+                dui: "45678912-3",
+                email: "carlos@yahoo.com"
+            }
+        ];
+
+        // Cargar datos al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            //Verificar autenticación
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            loadUsuarios();
+        });
+
+        // Cargar usuarios en la tabla
+        function loadUsuarios() {
+            const tbody = document.getElementById('usuariosTableBody');
+            tbody.innerHTML = '';
+
+            usuarios.forEach(usuario=> {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${usuario.code}</td>
+                    <td>${usuario.name}</td>
+                    <td>${usuario.apellidos}</td>
+                    <td>${usuario.telefono}</td>
+                    <td>${usuario.dui}</td>
+                    <td>${usuario.email || 'No registrado'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-action btn-edit" onclick="editUsuario(${usuario.id})">Editar</button>
+                            <button class="btn-action btn-delete" onclick="deleteUsuario(${usuario.id})">Eliminar</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);            
+            });
+        }
+
+        //Filtrar clientes
+        function filterUsuarios() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const tbody = document.getElementById('usuariosTableBody');
+            tbody.innerHTML = '';
+
+            const filtered = usuarios.filter(usuario => {
+                return usuario.code.toLowerCase().includes(searchTerm) ||
+                       usuario.name.toLowerCase().includes(searchTerm) ||
+                       usuario.apellidos.toLowerCase().includes(searchTerm) ||
+                       (usuario.email && usuario.email.toLowerCase().includes(searchTerm)) ||
+                       usuario.dui.includes(searchTerm);
+            });
+
+            filtered.forEach(usuario => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${usuario.code}</td>
+                    <td>${usuario.name}</td>
+                    <td>${usuario.apellidos}</td>
+                    <td>${usuario.telefono}</td>
+                    <td>${usuario.dui}</td>
+                    <td>${usuario.email || 'No registrado'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-action btn-edit" onclick="editUsuario(${usuario.id})">Editar</button>
+                            <button class="btn-action btn-delete" onclick="deleteUsuario(${usuario.id})">Eliminar</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);            
+            });
+        }
+
+        //Modal functions
+        let isEditing = false;
+
+        function openAddModal() {
+            isEditing = false;
+            document.getElementById('modalTitle').textContent = 'Agregar Nuevo Cliente';
+            document.getElementById('usuariosForm').reset();
+            document.getElementById('usuarioId').value = '';
+            document.getElementById('usuariosModal').style.display = 'flex';
+        }
+
+        function editUsuario(id) {
+            isEditing = true;
+            const usuario = usuarios.find(u => u.id === id);
+
+            if (!usuario) return;
+
+            document.getElementById('modalTitle').textContent = 'Editar Cliente';
+            document.getElementById('usuarioId').value = usuario.id;
+            document.getElementById('usuarioCode').value = usuario.code;
+            document.getElementById('usuarioName').value = usuario.name;
+            document.getElementById('usuarioApellidos').value = usuario.apellidos;
+            document.getElementById('usuarioTel').value = usuario.telefono;
+            document.getElementById('usuarioDUI').value = usuario.dui;
+            document.getElementById('usuarioEmail').value = usuario.email || '';
+
+            document.getElementById('usuariosModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('usuariosModal').style.display = 'none';
+        }
+
+        //Guardar usuario
+        document.getElementById('usuariosForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const userData = {
+                id: isEditing ? parseInt(document.getElementById('usuarioId').value) : Date.now(),
+                code: document.getElementById('usuarioCode').value,
+                name: document.getElementById('usuarioName').value,
+                apellidos: document.getElementById('usuarioApellidos').value,
+                telefono: document.getElementById('usuarioTel').value,
+                dui: document.getElementById('usuarioDUI').value,
+                email: document.getElementById('usuarioEmail').value || null
+            };
+
+            //Generar código automático si está vacío
+
+            if (!userData.code || userData.code.trim() === '') {
+                const lastId = usuarios.length > 0 ? Math.max(...usuarios.map(u =>u.id)) : 0;
+                userData.code = `CL-${(lastId + 1).toString().padStart(3, '0')}`;
+            }
+
+            if (isEditing) {
+                //Actualizar cliente existente
+                const index = usuarios.findIndex(u => u.id === userData.id);
+                if (index !== -1) {
+                    usuarios[index] = userData;
+                }
+            } else {
+                //Agregar nuevo cliente
+                usuarios.push(userData);
+            }
+
+            //Guardar en localStorage
+            localStorage.setItem('farmaciaUsuarios', JSON.stringify(usuarios));
+
+            //Actualizar interfaz
+            loadUsuarios();
+            filterUsuarios();
+            closeModal();
+
+            alert(isEditing ? 'Cliente actualizado correctamente' : 'Cliente agregado correctamente');
+        });
+
+        //Eliminar usuario
+        function deleteUsuario(id) {
+            if (!confirm ('¿Estás seguro de eliminar este cliente?')) return;
+
+            usuarios = usuarios.filter(u => u.id !== id);
+            localStorage.setItem('farmaciaUsuarios', JSON.stringify(usuarios));
+
+            loadUsuarios();
+            filterUsuarios();
+
+            alert('Cliente eliminado correctamente');
+        }
+
+        //Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('usuariosModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>        

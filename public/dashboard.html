@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Farmacia X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f9ff;
+        }
+
+        /* Header del Dashboard */
+        .dashboard-header {
+            background: linear-gradient(135deg, #0066cc 0%, #004d99 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display:flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: white;
+            color: #0066cc;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info span {
+            font-weight: 500;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor:pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Content */
+        .dashboard-main {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .welcome-message {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .welcome-message h2 {
+            color: #004d99;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-card h3 {
+            color: #004d99;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .dashboard-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn-card {
+            display: inline-block;
+            background: #0066cc;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-card:hover {
+            background: #004d99;
+        }
+
+        /* Footer */
+        .dashboard-footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 50px;
+        }
+
+        /* Modal de Logout */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn-confirm {
+            background: #0066cc;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #333;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="images/CR1.png" alt="Farmacia X" class="login-logo">
+                <h1>Farmacia X</h1>
+            </div>
+            
+            <div class="user-info">
+                <span id="usernameDisplay">Administrador</span>
+                <button class="btn-logout" onclick="confirmLogout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+     <main class="dashboard-main">
+        <div class="welcome-message">
+            <h2>¡Bienvenido al sistema de Farmacia!</h2>
+            <p>Desde aquí puedes gestionar todos los aspectos de tu farmacia. Selecciona una opción para comenzar.</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="card-icon">💊</div>
+                <h3>Gestión de Inventario</h3>
+                <p>Administra medicamentos y stock</p>
+                <a href="inventario.html" class="btn-card">Ver Inventario</a>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-icon">💰</div>
+                <h3>Ventas</h3>
+                <p>Registra y consulta ventas</p>
+                <a href="ventas.html" class="btn-card">Nueva Venta</a>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-icon">👥</div>
+                <h3>Clientes</h3>
+                <p>Gestiona información de clientes</p>
+                <a href="usuarios.html" class="btn-card">Ver Clientes</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">🕑</div>
+                <h3>Historial de Ventas</h3>
+                <p>Visualiza los registros de ventas realizadas</p>
+                <a href="historial.html" class="btn-card">Ver Historial</a>
+            </div>    
+        </div>
+    </main>
+    
+    <!-- Footer -->
+     <footer class="dashboard-footer">
+        <p>©️ 2025 Farmacia X. Todos los derechos reservados.</p>
+    </footer>
+    
+    <!-- Modal de Logout -->
+     <div id="logoutModal" class="modal">
+        <div class="modal-content">
+            <h3>¿Cerrar Sesión?</h3>
+            <p>¿Estás seguro que deseas salir del sistema?</p>
+            <div class = "modal-buttons">
+                <button class="btn-confirm" onclick="logout()">Sí, Cerrar Sesión</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        //Verificar si el usuario está logueado
+        window.onload = function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const username = localStorage.getItem('username');
+
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                //Redirigir al login si no está logueado
+                window.location.href = 'index.html';
+                return;
+            }
+            //Mostrar nombre de usuario
+            if (username) {
+                document.getElementById('usernameDisplay').textContent = username;
+            }
+        };
+
+        //Función para mostrar el modal de logout
+        function confirmLogout() {
+            document.getElementById('logoutModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('logoutModal').style.display = 'none';
+        }
+
+        function logout() {
+            //Limpiar localStorage
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+
+            //Redirigir al login
+            window.location.href = 'index.html';
+        }
+
+        //Cerrar modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            const modal = document.getElementById('logoutModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        };
+    </script>        
+</body>
+</html>        

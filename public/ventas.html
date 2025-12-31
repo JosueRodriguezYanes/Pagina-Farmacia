@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas - Farmacia X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f9ff;
+            color: #333;
+        }
+
+        /* Header */
+        .ventas-header {
+            background: linear-gradient(135deg, #0066cc 0%, #004d99 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: white;
+            color: #0066cc;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo h1 { /*Se corrigio la clase*/
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Content */
+        .ventas-main {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid; /*Se agrego display*/
+            grid-template-columns: 1fr 1fr; /*Se agrego grid-template-columns*/
+            gap: 30px; /*Se agrego gap*/
+        }
+
+        .page-title {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            color: #004d99;
+            font-size: 1.8rem;
+        }
+
+        /* Sección izquierda: Búsqueda y detalles */
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Búsqueda de productos */
+        .search-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .product-results {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-item:hover {
+            background: #f8f9fa;
+        }
+
+        .product-info h4 {
+            color: #004d99;
+            margin-bottom: 5px;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .btn-add-cart {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-add-cart:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Detalles del cliente */
+        .client-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .client-section h3 {
+            color: #004d99;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:read-only {
+            background: #f8f9fa;
+        }
+
+        .btn-new-client {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        /* Sección derecha: Carrito y total */
+        .right-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Carrito de compras */
+        .cart-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            flex-grow: 1;
+        }
+
+        .cart-section h3 {
+            color: #004d99;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-header {
+            font-weight: 600;
+            color: #666;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .item-name {
+            font-weight: 500;
+        }
+
+        .item-quantity input {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .item-price {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .item-subtotal {
+            color: #004d99;
+            font-weight: 600;
+        }
+
+        .btn-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Totales */
+        .totals-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+
+        .totals-row.subtotal {
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .totals-row.total {
+            border-top: 2px solid #004d99;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-weight: 700;
+            color: #004d99;
+        }
+
+        .totals-label {
+            color: #666;
+        }
+
+        .totals-value {
+            font-weight: 600;
+        }
+
+        /* Método de pago */
+        .payment-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .payment-method {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: #0066cc;
+            background: #f0f7ff;
+        }
+
+        .payment-method.selected {
+            border-color: #28a745;
+            background: #f0fff4;
+        }
+
+        .cash-section {
+            margin-top: 20px;
+        }
+
+        /* Botones de acción */
+        .action-buttons {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn-action {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-complete {
+            background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .ventas-main {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cart-item {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .cart-item-header {
+                display: none;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
+        }
+
+        /* Footer */
+        .ventas-footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 50px;
+        }
+
+        /* Modal para nuevo cliente */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #004d99;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+    </style>    
+</head>
+<body>
+
+    <!-- Header -->
+     <header class="ventas-header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">💰</div>
+                <h1>Farmacia X - Gestión de Ventas</h1>
+            </div>
+            
+            <div class="header-actions">
+                <a href="dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="ventas-main">
+        <!-- Título -->
+        <div class="page-title">         
+            <h2>Nueva Venta</h2>
+            <div class="sale-info">
+                <strong>Venta #:</strong> <span id="saleNumber">001</span> |
+                <strong>Fecha:</strong> <span id="currentDate"></span>
+            </div>
+        </div>
+        
+        <!-- Sección izquierda -->
+         <div class="left-section">
+            <!-- Búsqueda de productos -->
+            <section class="search-section">
+                <h3>Buscar Productos</h3>
+                <div class="search-box">
+                    <input type="text" id="searchProduct" placeholder="Buscar por código o nombre..." onkeyup="searchProducts()"> 
+                    <button onclick="searchProducts()">🔍 Buscar</button>
+                </div>
+                <div class="product-results" id="productResults">
+                    <!-- Los resultados aparecerán aquí -->
+                </div>
+            </section>
+            
+            <!-- Datos del cliente -->
+            <section class="client-section">
+                <h3>Datos del cliente</h3>
+                <div class="form-group">
+                    <label for="clientSelect">Seleccionar Cliente</label>
+                    <select id="clientSelect" onchange="updateClientInfo()">
+                        <option value="">Venta al público</option>
+                        <!-- Clientes se cargan con JavaScript -->
+                    </select>
+                </div>
+                <div id="clientInfo" style="display: none;">
+                    <div class="form-group">
+                        <label>Nombre:</label>
+                        <input type="text" id="clientName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>DUI:</label>
+                        <input type="text" id="clientDUI" readonly>
+                    </div>
+                </div>
+                <button class="btn-new-client" onclick="openNewClientModal()">+ Nuevo Cliente</button>
+            </section>
+        </div>
+        
+        <!-- Sección derecha -->
+        <div class="right-section">
+            <!-- Carrito de compras -->
+            <section class="cart-section">
+                <h3>
+                    Carrito de compras
+                    <span id="itemCount">0 productos</span>
+                </h3>  
+                <div class="cart-items">
+                    <div class="cart-item cart-item-header">
+                        <div>Producto</div>
+                        <div>Cantidad</div>
+                        <div>Precio</div>
+                        <div>Subtotal</div>
+                        <div></div>
+                    </div>
+                    <div id="cartItems">
+                        <!-- Items del carrito aparecen aquí -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Totales -->
+            <section class="totals-section">
+                <h3>Resumen del pago</h3>
+                <div class="totals-row">
+                    <span class="totals-label">Subtotal:</span>
+                    <span class="totals-value" id="subtotal">$0.00</span>
+                </div>
+                <div class="totals-row">
+                    <span class="totals-label">IVA (13%):</span>
+                    <span class="totals-value" id="iva">$0.00</span>
+                </div>
+                
+                <div class="totals-row total">
+                    <span class="totals-label">Total a Pagar:</span>
+                    <span class="totals-value" id="total">$0.00</span>
+                </div>
+            </section>
+            
+            <!-- Método de pago -->
+            <section class="payment-section">
+                <h3>Método de pago</h3>
+                <div class="payment-methods">
+                    <div class="payment-method" onclick="selectPayment('efectivo')">
+                        💵 Efectivo
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('tarjeta')">
+                        💳 Tarjeta
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('transferencia')">
+                        🏦 Transferencia
+                    </div>
+                </div>
+                <div id="cashSection" class="cash-section" style="display: none;">
+                    <div class="form-group">
+                        <label for="cashReceived">Efectivo Recibido:</label>
+                        <input type="number" id="cashReceived" min="0" step="0.01" oninput="calculateChange()" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="change">Cambio:</label>
+                        <input type="text" id="change" readonly style="color: #28a745; font-weight: bold;">
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Botones de acción -->
+         <div class="action-buttons">
+            <button class="btn-action btn-cancel" onclick="clearSale()">Cancelar Venta</button>
+            <button class="btn-action btn-complete" onclick="completeSale()">Completar Venta</button>
+        </div>
+    </main>        
+
+    
+    <!-- Footer -->
+    <footer class="ventas-footer">
+        <p>© 2025 Farmacia X. Sistema de ventas</p>
+    </footer>
+
+    <!-- Modal para nuevo cliente -->
+    <div id="newClientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agregar Nuevo Cliente</h3>
+                <button class="close-modal" onclick="closeNewClientModal()">×</button>
+            </div>
+            <form id="newClientForm">
+                <div class="form-group">
+                    <label for="newClientName">Nombres *</label>
+                    <input type="text" id="newClientName" required>
+                </div>
+                <div class="form-group">
+                    <label for="newClientLastName">Apellidos *</label>
+                    <input type="text" id="newClientLastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="newClientDUI">DUI *</label>
+                    <input type="text" id="newClientDUI" required>
+                </div>
+                <div class="form-group">
+                    <label for="newClientPhone">Teléfono *</label>
+                    <input type="tel" id="newClientPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="newClientEmail">Email</label>
+                    <input type="email" id="newClientEmail">
+                </div>
+                <div class="action-buttons" style="margin-top: 20px;">
+                    <button type="button" class="btn-cancel" onclick="closeNewClientModal()">Cancelar</button>
+                    <button type="submit" class="btn-complete">Guardar Cliente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Variables globales
+        let cart = [];
+        let selectedClient = null; //Se corrigio el nombre de la variable - selectClient -> selectedClient 
+        let selectedPayment = null;
+        let products = [];
+        let clients = [];
+
+        // Cargar datos al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar autenticación
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Configurar fecha actual
+            const now = new Date();
+            document.getElementById('currentDate').textContent =
+                now.toLocaleDateString('es-ES') + ' ' +
+                now.toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit'});
+
+            // Cargar datos
+            loadProducts();
+            loadClients();
+            loadLastSaleNumber();
+            updateCartDisplay();    
+        });
+
+        // Cargar productos desde inventario
+        function loadProducts() {
+            products = JSON.parse(localStorage.getItem('farmaciaInventory')) || [];
+        }
+
+        // Cargar clientes
+        function loadClients() {
+            clients = JSON.parse(localStorage.getItem('farmaciaUsuarios')) || [];
+            const select = document.getElementById('clientSelect');
+
+            // Limpiar opciones (excepto la primera)
+            while (select.options.length > 1) {
+                select.remove(1);
+            }
+
+            // Agregar clientes
+            clients.forEach(client => {
+                const option = document.createElement('option');
+                option.value = client.id;
+                option.textContent = `${client.code} - ${client.name} ${client.apellidos}`;
+                select.appendChild(option);
+            });
+        }
+
+        // Buscar productos
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchProduct').value.toLowerCase();
+            const resultsDiv = document.getElementById('productResults');
+            resultsDiv.innerHTML = '';
+
+            if (searchTerm.length < 2) {
+                resultsDiv.innerHTML = '<p style="text-align: center; color: #666; padding:20px;">Escribe al menos 2 caracteres para buscar</p>';
+                return;
+            }
+
+            const filtered = products.filter(product => {
+                return product.code.toLowerCase().includes(searchTerm) ||
+                       product.name.toLowerCase().includes(searchTerm) ||
+                       (product.laboratory && product.laboratory.toLowerCase().includes(searchTerm));
+            });
+
+            if (filtered.length === 0) {
+                resultsDiv.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No se encontraron productos</p>';
+                return;
+            }
+
+            filtered.forEach(product => {
+                const productDiv = document.createElement('div');
+                productDiv.className = 'product-item';
+
+                const stockStatus = product.stock > 0 ?
+                    `<span style="color: #28a745;">(${product.stock} en stock)</span>`:
+                    `<span style="color: #dc3545;">(Agotado)</span>`;
+                    
+                productDiv.innerHTML = `
+                    <div class="product-info">
+                        <h4>${product.name}</h4>
+                        <p>Código: ${product.code} | Precio: $${product.price.toFixed(2)} ${stockStatus}</p>
+                    </div>
+                    <button class="btn-add-cart" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                        ${product.stock === 0 ? 'Agotado' : 'Agregar'}
+                    </button>
+                `;
+                resultsDiv.appendChild(productDiv);    
+            });
+        }
+
+        // Funciones del carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Verificar stock
+            if (product.stock === 0) {
+                alert('Producto agotado');
+                return;
+            }
+
+            // Buscar si ya está en el carrito
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                // Verificar stock disponible
+                if (existingItem.quantity >= product.stock) {
+                    alert(`Stock insuficiente. Máximo disponible: ${product.stock}`);
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                // Agregar nuevo item al carrito
+                cart.push({
+                    id: product.id,
+                    code: product.code,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    maxStock: product.stock
+                });
+            }
+
+            updateCartDisplay();
+            document.getElementById('searchProduct').value = '';
+            document.getElementById('productResults').innerHTML = '';
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+
+            newQuantity = parseInt(newQuantity);
+            if (isNaN(newQuantity) || newQuantity < 1) newQuantity = 1; //Se mejoro la validación de la cantidad
+            if (newQuantity > item.maxStock) {
+                alert(`Stock máximo: ${item.maxStock}`);
+                newQuantity = item.maxStock;
+            }
+
+            item.quantity = newQuantity;
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            cartItemsDiv.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">El carrito está vacío</p>';
+                document.getElementById('itemCount').textContent = '0 productos';
+                updateTotals();
+                return;
+            }
+
+            // Actualizar contador
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('itemCount').textContent = `${totalItems} producto${totalItems !== 1 ? 's' : ''}`;
+
+            // Mostrar items del carrito
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <div class="item-name">${item.name}<br><small>${item.code}</small></div>
+                    <div class="item-quantity">
+                        <input type="number" value="${item.quantity}" min="1" max="${item.maxStock}"
+                               onchange="updateQuantity(${item.id}, this.value)">
+                    </div>
+                    <div class="item-price">$${item.price.toFixed(2)}</div>
+                    <div class="item-subtotal">$${subtotal.toFixed(2)}</div>
+                    <button class="btn-remove" onclick="removeFromCart(${item.id})">✕</button>
+                `;
+                cartItemsDiv.appendChild(itemDiv);           
+            });
+            updateTotals();
+        }
+
+        function updateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const iva = subtotal * 0.13; // 13% IVA
+            const total = subtotal + iva;
+
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('iva').textContent = `$${iva.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+
+            // Calcular cambio si es pago en efectivo
+            if (selectedPayment === 'efectivo') {
+                calculateChange();
+            }
+        }
+
+        // Funciones de cliente
+        function updateClientInfo() {
+            const clientId = document.getElementById('clientSelect').value;
+            const clientInfoDiv = document.getElementById('clientInfo');
+
+            if (!clientId) {
+                clientInfoDiv.style.display = 'none';
+                selectedClient = null;
+                return;
+            }
+
+            selectedClient = clients.find(c => c.id == clientId); //Se corrigio la variable - selectClient -> selectedClient
+            if (selectedClient) {
+                document.getElementById('clientName').value =
+                    `${selectedClient.name} ${selectedClient.apellidos}`;
+                document.getElementById('clientDUI').value = selectedClient.dui || '';
+                clientInfoDiv.style.display = 'block';
+            }
+        }
+
+        // Funciones de pago
+        function selectPayment(method) {
+            selectedPayment = method;
+
+            // Remover selección anterior
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            // Marcar como seleccionado
+            event.target.classList.add('selected');
+
+            // Mostrar/ocultar sección de efectivo
+            const cashSection = document.getElementById('cashSection');
+            if (method === 'efectivo') {
+                cashSection.style.display = 'block';
+                calculateChange();
+            } else {
+                cashSection.style.display = 'none';
+            }
+        }
+
+        function calculateChange() {
+            if (selectedPayment !== 'efectivo') return;
+
+            const totalText = document.getElementById('total').textContent;
+            const total = parseFloat(totalText.replace('$', '')) || 0;
+            const cashReceived = parseFloat(document.getElementById('cashReceived').value) || 0;
+            const change = cashReceived - total;
+
+            document.getElementById('change').value = change >= 0 ?
+                `$${change.toFixed(2)}` :
+                `Faltan $${Math.abs(change).toFixed(2)}`;
+        }
+
+        // Funciones del modal de nuevo cliente
+        function openNewClientModal() {
+            document.getElementById('newClientModal').style.display = 'flex';
+        }
+
+        function closeNewClientModal() {
+            document.getElementById('newClientModal').style.display = 'none';
+            document.getElementById('newClientForm').reset();
+        }
+
+        // Guardar nuevo cliente
+        document.getElementById('newClientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const newClient = {
+                id: Date.now(),
+                code: `CL-${(clients.length + 1).toString().padStart(3, '0')}`,
+                name: document.getElementById('newClientName').value,
+                apellidos: document.getElementById('newClientLastName').value,
+                dui: document.getElementById('newClientDUI').value,
+                telefono: document.getElementById('newClientPhone').value || '',
+                email: document.getElementById('newClientEmail').value || ''
+            };
+
+            clients.push(newClient);
+            localStorage.setItem('farmaciaUsuarios', JSON.stringify(clients));
+
+            // Actualizar select de clientes
+            loadClients();
+
+            // Seleccionar el nuevo cliente
+            document.getElementById('clientSelect').value = newClient.id;
+            updateClientInfo();
+
+            closeNewClientModal();
+            alert('Cliente agregado correctamente');
+        });
+
+        // Funciones de venta
+        function loadLastSaleNumber() {
+            const sales = JSON.parse(localStorage.getItem('farmaciaVentas')) || [];
+            const nextNumber = (sales.length + 1).toString().padStart(3, '0');
+            document.getElementById('saleNumber').textContent = nextNumber; //Se corrigio 'salesNumber' a 'saleNumber'
+        }
+
+        function clearSale() {
+            if (cart.length === 0) {
+                alert('El carrito ya está vacío');
+                return;
+            }
+
+            if (confirm('¿Estás seguro de cancelar esta venta? Se perderán todos los productos del carrito')) {
+                cart = [];
+                selectedClient = null;
+                selectedPayment = null;
+                document.getElementById('clientSelect').value = '';
+                document.getElementById('clientInfo').style.display = 'none';
+                document.querySelectorAll('.payment-method').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                document.getElementById('cashSection').style.display = 'none';
+                document.getElementById('cashReceived').value = '';
+                document.getElementById('change').value = '';
+                updateCartDisplay();
+            }
+        }
+
+        function completeSale() {
+            // Validaciones
+            if (cart.length === 0) {
+                alert('El carrito está vacío');
+                return;
+            }
+
+            if (!selectedPayment) {
+                alert('Selecciona un método de pago');
+                return;
+            }
+
+            if (selectedPayment === 'efectivo') {
+                const cashReceived = parseFloat(document.getElementById('cashReceived').value) || 0;
+                const totalText = document.getElementById('total').textContent;
+                const total = parseFloat(totalText.replace('$', '')) || 0;
+                if (cashReceived < total) {
+                    alert(`Faltan $${(total - cashReceived).toFixed(2)} en efectivo`);
+                    return;
+                }
+            }
+
+            // Verificar stock antes de completar la venta
+            for (const item of cart) {
+                const product = products.find(p => p.id === item.id);
+                if (!product || product.stock < item.quantity) {
+                    alert(`Stock insuficiente para ${item.name}. Stock disponible: ${product ? product.stock : 0}`);
+                    return;
+                }
+            }
+
+            // Crear objeto de venta
+            const sale = {
+                id: Date.now(),
+                numero: document.getElementById('saleNumber').textContent,
+                fecha: new Date().toISOString(),
+                cliente: selectedClient ? {
+                    id: selectedClient.id,
+                    nombre: `${selectedClient.name} ${selectedClient.apellidos}`,
+                    dui: selectedClient.dui
+                } : null,
+                productos: cart.map(item => ({
+                    id: item.id,
+                    codigo: item.code,
+                    nombre: item.name,
+                    cantidad: item.quantity,
+                    precio: item.price,
+                    subtotal: item.price * item.quantity
+                })),
+                subtotal: parseFloat(document.getElementById('subtotal').textContent.replace('$', '')),
+                iva: parseFloat(document.getElementById('iva').textContent.replace('$', '')),
+                total: parseFloat(document.getElementById('total').textContent.replace('$', '')),
+                metodoPago: selectedPayment,
+                vendedor: localStorage.getItem('username') || 'admin',
+                estado: 'completada'
+            };
+
+            // Guardar venta
+            const sales = JSON.parse(localStorage.getItem('farmaciaVentas')) || [];
+            sales.push(sale);
+            localStorage.setItem('farmaciaVentas', JSON.stringify(sales));
+
+            // Actualizar stock de productos
+            cart.forEach(item => {
+                const productIndex = products.findIndex(p => p.id === item.id);
+                if (productIndex !== -1) {
+                    products[productIndex].stock -= item.quantity;
+
+                    // Actualizar estado según nuevo stock
+                    if (products[productIndex].stock === 0) {
+                        products[productIndex].status = 'out-of-stock';
+                    } else if (products[productIndex].stock <= products[productIndex].minStock) {
+                        products[productIndex].status = 'low-stock';
+                    } else {
+                        products[productIndex].status = 'in-stock';
+                    }
+                }
+            });
+
+            // Guardar productos actualizados
+            localStorage.setItem('farmaciaInventory', JSON.stringify(products));
+
+            // Mostrar recibo
+            showReceipt(sale);
+
+            // Reiniciar venta
+            cart = [];
+            selectedClient = null;
+            selectedPayment = null;
+            document.getElementById('clientSelect').value = '';
+            document.getElementById('clientInfo').style.display = 'none';
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.getElementById('cashSection').style.display = 'none';
+            document.getElementById('cashReceived').value = '';
+            document.getElementById('change').value = '';
+
+            // Actualizar displays
+            updateCartDisplay();
+            loadLastSaleNumber();
+            loadProducts(); // Recargar productos para actualizar stock
+
+            alert('Venta completada correctamente');
+        }
+
+        function showReceipt(sale) {
+            const receiptWindow = window.open('', '_blank');
+            receiptWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Recibo de Venta #${sale.numero}</title>
+                <style>
+                    body { font-family: Arial, sans-serif; padding: 20px; max-width: 400px; margin: 0 auto; }
+                    .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+                    .header h1 { margin: 0; font-size: 24px; }
+                    .header p { margin: 5px 0; }
+                    .details { margin: 20px 0; }
+                    .details table { width: 100%; border-collapse: collapse; }
+                    .details th, .details td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
+                    .totals { margin-top: 20px; border-top: 2px solid #000; padding-top: 10px; }
+                    .totals .row { display: flex; justify-content: space-between; margin: 5px 0; }
+                    .footer { margin-top: 30px; text-align: center; font-size: 12px; color: #666; }
+                    @media print { button { display: none; } }
+                </style>
+            </head>
+            <body>
+                <div class="header">
+                    <h1>Farmacia X</h1>
+                    <p>Venta #${sale.numero}</p>
+                    <p>${new Date(sale.fecha).toLocaleString('es-ES')}</p>
+                    ${sale.cliente ? `<p>Cliente: ${sale.cliente.nombre}<br>DUI: ${sale.cliente.dui}</p>` : ''}
+                </div>
+                
+                <div class="details">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cant</th>
+                                <th>Precio</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${sale.productos.map(item => `
+                                <tr>
+                                    <td>${item.codigo}</td>
+                                    <td>${item.cantidad}</td>
+                                    <td>$${item.precio.toFixed(2)}</td>
+                                    <td>$${item.subtotal.toFixed(2)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="totals">
+                    <div class="row">
+                        <span>Subtotal:</span>
+                        <span>$${sale.subtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="row">
+                        <span>IVA (13%):</span>
+                        <span>$${sale.iva.toFixed(2)}</span>
+                    </div>
+                    <div class="row" style="font-weight: bold; font-size: 18px;">
+                        <span>TOTAL:</span>
+                        <span>$${sale.total.toFixed(2)}</span>        
+                    </div>
+                    <div class="row">
+                        <span>Método de Pago:</span>
+                        <span>${sale.metodoPago.toUpperCase()}</span>
+                    </div>
+                    <div class="row">
+                        <span>Vendedor:</span>
+                        <span>${sale.vendedor}</span>
+                    </div>
+                </div>
+                
+                <div class="footer">
+                    <p>¡Gracias por su compra!</p>
+                    <p>Fecha y hora: ${new Date(sale.fecha).toLocaleString('es-ES')}</p>
+                    <button onclick="window.print()">🖨️ Imprimir Recibo</button>
+                    <button onclick="window.close()">❌ Cerrar</button>
+                </div>
+            </body>
+            </html>
+            `);
+            receiptWindow.document.close();        
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('newClientModal');
+            if (event.target === modal) {
+                closeNewClientModal();
+            }
+        };
+    </script>    
+</body>
+</html>

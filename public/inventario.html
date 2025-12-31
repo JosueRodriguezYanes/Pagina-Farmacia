@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Farmacia X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f9ff;
+            color: #333;
+        }
+
+        /* Header */
+        .inventory-header {
+            background: linear-gradient(135deg, #0066cc 0%, #004d99 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: white;
+            color: #0066cc;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-change {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn-change:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Content */
+        .inventory-main {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            color: #004d99;
+            font-size: 1.8rem;
+        }
+
+        .btn-add {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #218838;
+        }
+
+        /* Filtros y búsqueda */
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .search-box {
+            grid-column: 1 / -1;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .filter-group select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+
+        /* Tabla de inventario */
+        .inventory-table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .inventory-table thead {
+            background: #0066cc;
+            color: white;
+        }
+
+        .inventory-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .inventory-table tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+
+        .inventory-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .inventory-table td {
+            padding: 15px;
+        }
+
+        /* Badges para estado */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-in-stock {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-low-stock {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-out-of-stock {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: opacity 0.3s;
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Contadores */
+        .inventory-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-info h3 {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-info .count {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #004d99;
+        }
+
+        /* Modal para agregar/editar */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #004d99;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-save {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .inventory-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Footer */
+        .inventory-footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="inventory-header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">💊</div>
+                <h1>Farmacia X - Inventario</h1>
+            </div>
+            
+            <div class="header-actions">
+                <a href="ventas.html" class="btn-change">Ir a Ventas💰</a>
+                <a href="dashboard.html" class="btn-back">⬅️ Volver al Dashboard</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="inventory-main">
+        <!-- Estadísticas -->
+        <div class="inventory-stats">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e3f2fd; color: #0066cc;">💊</div>
+                <div class="stat-info">
+                    <h3>Total Productos</h3>
+                    <div class="count" id="totalProducts">0</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #d4edda; color: #28a745;">📦</div>
+                <div class="stat-info">
+                    <h3>En Stock</h3>
+                    <div class="count" id="inStock">0</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fff3cd; color: #ffc107;">⚠️</div>
+                <div class="stat-info">
+                    <h3>Stock Bajo</h3>
+                    <div class="count" id="lowStock">0</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #f8d7da; color: #dc3545;">🚫</div>
+                <div class="stat-info">
+                    <h3>Agotados</h3>
+                    <div class="count" id="outOfStock">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Título y botón agregar -->
+        <div class="page-title">
+            <h2>Productos en Inventario</h2>
+            <button class="btn-add" onclick="openAddModal()">
+                <span>+</span> Agregar Producto
+            </button>
+        </div>
+        
+        <!-- Filtros -->
+        <div class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre, código o laboratorio..." onkeyup="filterProducts()">
+            </div>
+            
+            <div class="filter-group">
+                <label for="categoryFilter">Categoría</label>
+                <select id="categoryFilter" onchange="filterProducts()">
+                    <option value="">Todas las categorías</option>
+                    <option value="analgesicos">Analgésicos</option>
+                    <option value="antibioticos">Antibióticos</option>
+                    <option value="vitaminas">Vitaminas</option>
+                    <option value="cuidado-personal">Cuidado Personal</option>
+                    <option value="material-curacion">Material de Curación</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="statusFilter">Estado</label>
+                <select id="statusFilter" onchange="filterProducts()">
+                    <option value="">Todos los estados</option>
+                    <option value="in-stock">En Stock</option>
+                    <option value="low-stock">Stock Bajo</option>
+                    <option value="out-of-stock">Agotado</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Tabla de productos -->
+        <div class="inventory-table-container">
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Stock</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                    <!-- Los productos se cargarán aquí con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="inventory-footer">
+        <p>©️ 2024 Farmacia X. Sistema de Inventario</p>
+    </footer>
+    
+    <!-- Modal para agregar/editar producto -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Agregar Nuevo Producto</h3>
+                <button class="close-modal" onclick="closeModal()">X</button>
+            </div>
+            
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productCode">Código *</label>
+                        <input type="text" id="productCode" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productName">Nombre *</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productCategory">Categoría *</label>
+                    <select id="productCategory" required>
+                        <option value="">Seleccionar categoría</option>
+                        <option value="analgesicos">Analgésicos</option>
+                        <option value="antibioticos">Antibióticos</option>
+                        <option value="vitaminas">Vitaminas</option>
+                        <option value="cuidado-personal">Cuidado Personal</option>
+                        <option value="material-curacion">Material de Curación</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productStock">Stock Actual *</label>
+                        <input type="number" id="productStock" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productMinStock">Stock Mínimo *</label>
+                        <input type="number" id="productMinStock" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Precio de Venta *</label>
+                        <input type="number" id="productPrice" min="0" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCost">Precio de Costo</label>
+                        <input type="number" id="productCost" min="0" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productLaboratory">Laboratorio</label>
+                    <input type="text" id="productLaboratory">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription">Descripción</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productExpiry">Fecha de Caducidad</label>
+                    <input type="date" id="productExpiry">
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-save">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo para el inventario
+        let inventory = JSON.parse(localStorage.getItem('farmaciaInventory')) || [
+            {
+                id: 1,
+                code: "MED-001",
+                name: "Paracetamol 500mg",
+                category: "analgesicos",
+                stock: 150,
+                minStock: 50,
+                price: 12.50,
+                cost: 8.00,
+                laboratory: "Genérico",
+                description: "Analgésico y antipirético",
+                expiry: "2025-12-31",
+                status: "in-stock"
+            },
+            {
+                id: 2,
+                code: "MED-002",
+                name: "Amoxicilina 500mg",
+                category: "antibioticos",
+                stock: 25,
+                minStock: 30,
+                price: 45.00,
+                cost: 32.00,
+                laboratory: "Bayer",
+                description: "Antibiótico de amplio espectro",
+                expiry: "2024-06-30",
+                status: "low-stock"
+            },
+            {
+                id: 3,
+                code: "MED-003",
+                name: "Vitamina C 1000mg",
+                category: "vitaminas",
+                stock: 0,
+                minStock: 20,
+                price: 28.00,
+                cost: 18.50,
+                laboratory: "Nature's Bounty",
+                description: "Suplemento vitamínico",
+                expiry: "2025-03-15",
+                status: "out-of-stock"
+            },
+            {
+                id: 4,
+                code: "MAT-001",
+                name: "Curitas Antibacteriales",
+                category: "material-curacion",
+                stock: 85,
+                minStock: 40,
+                price: 8.99,
+                cost: 5.50,
+                laboratory: "Band-Aid",
+                description: "Caja con 100 unidades",
+                expiry: "2026-12-31",
+                status: "in-stock"
+            },
+            {
+                id: 5,
+                code: "CP-001",
+                name: "Jabón Antibacterial",
+                category: "cuidado-personal",
+                stock: 42,
+                minStock: 25,
+                price: 15.75,
+                cost: 10.00,
+                laboratory: "Dial",
+                description: "Jabón líquido 500ml",
+                expiry: "2025-08-20",
+                status: "in-stock"
+            }
+        ];
+
+        // Cargar inventario al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar autenticación
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            loadInventory();
+            updateStats();
+        });
+
+        // Cargar productos en la tabla
+        function loadInventory() {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '';
+            
+            inventory.forEach(product => {
+                const statusText = getStatusText(product.status);
+                const statusClass = `status-${product.status}`;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.code}</td>
+                    <td>${product.name}</td>
+                    <td>${getCategoryText(product.category)}</td>
+                    <td>${product.stock}</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-action btn-edit" onclick="editProduct(${product.id})">Editar</button>
+                            <button class="btn-action btn-delete" onclick="deleteProduct(${product.id})">Eliminar</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Filtrar productos
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '';
+            
+            const filtered = inventory.filter(product => {
+                const matchesSearch = 
+                    product.code.toLowerCase().includes(searchTerm) ||
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    (product.laboratory && product.laboratory.toLowerCase().includes(searchTerm));
+                
+                const matchesCategory = !categoryFilter || product.category === categoryFilter;
+                const matchesStatus = !statusFilter || product.status === statusFilter;
+                
+                return matchesSearch && matchesCategory && matchesStatus;
+            });
+            
+            filtered.forEach(product => {
+                const statusText = getStatusText(product.status);
+                const statusClass = `status-${product.status}`;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.code}</td>
+                    <td>${product.name}</td>
+                    <td>${getCategoryText(product.category)}</td>
+                    <td>${product.stock}</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-action btn-edit" onclick="editProduct(${product.id})">Editar</button>
+                            <button class="btn-action btn-delete" onclick="deleteProduct(${product.id})">Eliminar</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            updateStats();
+        }
+
+        // Actualizar estadísticas
+        function updateStats() {
+            const total = inventory.length;
+            const inStock = inventory.filter(p => p.status === 'in-stock').length;
+            const lowStock = inventory.filter(p => p.status === 'low-stock').length;
+            const outOfStock = inventory.filter(p => p.status === 'out-of-stock').length;
+            
+            document.getElementById('totalProducts').textContent = total;
+            document.getElementById('inStock').textContent = inStock;
+            document.getElementById('lowStock').textContent = lowStock;
+            document.getElementById('outOfStock').textContent = outOfStock;
+        }
+
+        // Funciones helper
+        function getStatusText(status) {
+            const statusMap = {
+                'in-stock': 'En Stock',
+                'low-stock': 'Stock Bajo',
+                'out-of-stock': 'Agotado'
+            };
+            return statusMap[status] || status;
+        }
+
+        function getCategoryText(category) {
+            const categoryMap = {
+                'analgesicos': 'Analgésicos',
+                'antibioticos': 'Antibióticos',
+                'vitaminas': 'Vitaminas',
+                'cuidado-personal': 'Cuidado Personal',
+                'material-curacion': 'Material de Curación',
+                'otros': 'Otros'
+            };
+            return categoryMap[category] || category;
+        }
+
+        function calculateStatus(stock, minStock) {
+            if (stock === 0) return 'out-of-stock';
+            if (stock <= minStock) return 'low-stock';
+            return 'in-stock';
+        }
+
+        // Modal functions
+        let isEditing = false;
+
+        function openAddModal() {
+            isEditing = false;
+            document.getElementById('modalTitle').textContent = 'Agregar Nuevo Producto';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        function editProduct(id) {
+            isEditing = true;
+            const product = inventory.find(p => p.id === id);
+            
+            if (!product) return;
+            
+            document.getElementById('modalTitle').textContent = 'Editar Producto';
+            document.getElementById('productId').value = product.id;
+            document.getElementById('productCode').value = product.code;
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productStock').value = product.stock;
+            document.getElementById('productMinStock').value = product.minStock;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productCost').value = product.cost || '';
+            document.getElementById('productLaboratory').value = product.laboratory || '';
+            document.getElementById('productDescription').value = product.description || '';
+            document.getElementById('productExpiry').value = product.expiry || '';
+            
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Guardar producto
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const productData = {
+                id: isEditing ? parseInt(document.getElementById('productId').value) : Date.now(),
+                code: document.getElementById('productCode').value,
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                stock: parseInt(document.getElementById('productStock').value),
+                minStock: parseInt(document.getElementById('productMinStock').value),
+                price: parseFloat(document.getElementById('productPrice').value),
+                cost: document.getElementById('productCost').value ? parseFloat(document.getElementById('productCost').value) : null,
+                laboratory: document.getElementById('productLaboratory').value,
+                description: document.getElementById('productDescription').value,
+                expiry: document.getElementById('productExpiry').value
+            };
+            
+            // Calcular estado basado en stock
+            productData.status = calculateStatus(productData.stock, productData.minStock);
+            
+            if (isEditing) {
+                // Actualizar producto existente
+                const index = inventory.findIndex(p => p.id === productData.id);
+                if (index !== -1) {
+                    inventory[index] = productData;
+                }
+            } else {
+                // Agregar nuevo producto
+                inventory.push(productData);
+            }
+            
+            // Guardar en localStorage
+            localStorage.setItem('farmaciaInventory', JSON.stringify(inventory));
+            
+            // Actualizar interfaz
+            loadInventory();
+            filterProducts();
+            updateStats();
+            closeModal();
+            
+            alert(isEditing ? 'Producto actualizado correctamente' : 'Producto agregado correctamente');
+        });
+
+        // Eliminar producto
+        function deleteProduct(id) {
+            if (!confirm('¿Estás seguro de eliminar este producto?')) return;
+            
+            inventory = inventory.filter(p => p.id !== id);
+            localStorage.setItem('farmaciaInventory', JSON.stringify(inventory));
+            
+            loadInventory();
+            filterProducts();
+            updateStats();
+            
+            alert('Producto eliminado correctamente');
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>
